@@ -1,0 +1,99 @@
+# ==============================
+# .NET / C#
+# ==============================
+
+**/bin/
+**/obj/
+**/out/
+**/publish/
+artifacts/
+
+*.dll
+*.exe
+*.pdb
+*.cache
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ==============================
+# Visual Studio / VS Code
+# ==============================
+
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+# ==============================
+# Environment / Secrets
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+
+**/local.settings.json
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.Production.json
+
+*.pfx
+*.p12
+*.pem
+*.key
+
+secrets/
+.secrets/
+
+# ==============================
+# Docker
+# ==============================
+
+docker-compose.override.yml
+compose.override.yaml
+
+# Local database files
+pgdata/
+postgres-data/
+*.dump
+*.backup
+*.sql.gz
+
+# ==============================
+# Azure
+# ==============================
+
+.azure/
+.azurefunctions/
+
+# ==============================
+# Logs / Temporary Files
+# ==============================
+
+logs/
+*.log
+*.tmp
+*.temp
+
+# ==============================
+# Operating System
+# ==============================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Test Results
+# ==============================
+
+TestResults/
+coverage/
+.coverage
+coverage.xml
+src/RhinoSec.Snapshot.Api/appsettings.json
