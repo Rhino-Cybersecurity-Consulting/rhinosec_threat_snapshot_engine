@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <AzureFunctionsVersion>v4</AzureFunctionsVersion>
+        <OutputType>Exe</OutputType>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <RootNamespace>RhinoSec.Snapshot.Api</RootNamespace>
+    </PropertyGroup>
+
+    <!-- The copied scanner code relied on the web SDK's implicit usings. -->
+    <ItemGroup>
+        <Using Include="Microsoft.Extensions.Logging"/>
+        <Using Include="Microsoft.Extensions.Configuration"/>
+        <Using Include="Microsoft.Extensions.DependencyInjection"/>
+        <Using Include="Microsoft.Extensions.Hosting"/>
+    </ItemGroup>
+
+    <!-- Floating versions for the first restore. Pin them afterwards (dotnet list package). -->
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.*"/>
+        <PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" Version="2.*"/>
+        <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore" Version="2.*"/>
+        <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Storage.Queues" Version="5.*"/>
+        <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Timer" Version="4.*"/>
+        <PackageReference Include="Microsoft.Azure.Functions.Worker.ApplicationInsights" Version="2.*"/>
+        <PackageReference Include="Microsoft.ApplicationInsights.WorkerService" Version="2.*"/>
+        <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.*"/>
+        <PackageReference Include="DnsClient" Version="1.*"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.*"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="host.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="local.settings.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+            <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+        </None>
+    </ItemGroup>
+
+</Project>
