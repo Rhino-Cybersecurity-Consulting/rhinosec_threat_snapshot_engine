@@ -1,0 +1,34 @@
+services:
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    command: azurite -l /data --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck
+    volumes:
+      - azurite-data:/data
+
+  functions:
+    build: ./
+    depends_on:
+      - azurite
+    environment:
+      # Local emulator storage
+      AzureWebJobsStorage: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;QueueEndpoint=http://azurite:10001/devstoreaccount1;TableEndpoint=http://azurite:10002/devstoreaccount1;"
+      FUNCTIONS_WORKER_RUNTIME: "dotnet-isolated"
+
+      ConnectionStrings__Default: ${CONNECTION_STRING_DEFAULT}
+      ConnectionStrings__Direct: ${CONNECTION_STRING_DIRECT}
+      ConnectionStrings__Local: "Host=db;Database=snapshot;Username=snapshot;Password=snapshot-dev"
+
+      # One-time table creation on startup
+      Database__AutoCreate: "false" 
+
+      # OPTIONAL: leave "" to switch the feature off
+      Turnstile__SecretKey: ${TURNSTILE_SECRET}
+      ThirdParty__NvdApiKey: ${NVD_API}
+      ThirdParty__ShodanApiKey: ${SHODAN_API}
+      ThirdParty__CensysApiSecret: ${CENSYS_API}
+      Scan__PortConcurrency: "100"
+    ports:
+      - "8080:80"
+
+volumes:
+  azurite-data:

@@ -100,3 +100,17 @@ coverage.json
 coverage.cobertura.xml
 coveragereport/
 src/RhinoSec.Snapshot.Api/appsettings.json
+
+__azurite_db_blob__.json
+
+__azurite_db_blob_extent__.json
+
+__azurite_db_queue__.json
+
+__azurite_db_queue_extent__.json
+
+__azurite_db_table__.json
+
+__blobstorage__/ce9661d2-718d-445f-ab3a-25f849956d02
+
+AzuriteConfig
