@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+      - main
+      - feature/**
+  pull_request:
+    branches:
+      - master
+      - main
+
+jobs:
+  build-test-coverage:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore RhinoSec.Snapshot.slnx
+
+      - name: Build
+        run: dotnet build RhinoSec.Snapshot.slnx --configuration Release --no-restore
+
+      - name: Run Unit Tests with Coverage
+        run: |
+          dotnet test src/RhinoSec.Snapshot.Functions.Tests \
+            --configuration Release \
+            --no-build \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./TestResults
+
+      - name: Install ReportGenerator
+        run: |
+          dotnet tool install -g dotnet-reportgenerator-globaltool
+
+      - name: Generate Coverage Report
+        run: |
+          reportgenerator \
+            -reports:"TestResults/**/coverage.cobertura.xml" \
+            -targetdir:"CoverageReport" \
+            -reporttypes:"Html;MarkdownSummary"
+
+      - name: Publish Coverage Summary
+        run: |
+          cat CoverageReport/Summary.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload Coverage Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: CoverageReport
+
+      - name: Upload Test Results
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults
+  docker-build:
+        runs-on: ubuntu-latest
+        
+        steps:
+          - uses: actions/checkout@v4
+
+          - name: Build Functions Container
+            run: |
+              docker build \
+                -t rhinosec-functions-ci \
+                -f src/RhinoSec.Snapshot.Functions/Dockerfile \
+                src/RhinoSec.Snapshot.Functions
