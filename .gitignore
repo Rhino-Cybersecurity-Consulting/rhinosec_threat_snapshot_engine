@@ -96,4 +96,7 @@ TestResults/
 coverage/
 .coverage
 coverage.xml
+coverage.json
+coverage.cobertura.xml
+coveragereport/
 src/RhinoSec.Snapshot.Api/appsettings.json

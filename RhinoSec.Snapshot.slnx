@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RhinoSec.Snapshot.Functions.Tests/RhinoSec.Snapshot.Functions.Tests.csproj" />
+    <Project Path="src/RhinoSec.Snapshot.Functions/RhinoSec.Snapshot.Functions.csproj" />
+  </Folder>
+</Solution>
