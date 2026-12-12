@@ -14,9 +14,10 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  id-token: write
+  contents: write
+  pull-requests: write
   security-events: write
+  id-token: write
 
 env:
   OPENGREP_VERSION: 'v1.16.1'
@@ -113,11 +114,18 @@ jobs:
           sarif_file: trivy-results.sarif
           category: trivy
 
-      - name: AppSecAI Vulnerability Analysis
+      - name: AppSecAI OpenGrep Analysis
         if: always() && hashFiles('opengrep-results.sarif') != ''
         uses: AppSecureAI/automation-action@v1
         with:
           file: opengrep-results.sarif
+          processing-mode: group_cc
+
+      - name: AppSecAI Trivy Analysis
+        if: always() && hashFiles('trivy-results.sarif') != ''
+        uses: AppSecureAI/automation-action@v1
+        with:
+          file: trivy-results.sarif
           processing-mode: group_cc
 
       - name: Create scan summary
