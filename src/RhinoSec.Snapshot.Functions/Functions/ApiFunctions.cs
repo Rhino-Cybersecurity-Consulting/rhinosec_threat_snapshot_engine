@@ -267,3 +267,11 @@ public class ApiFunctions(
         };
     }
 }
+
+public class PreflightFunction
+{
+    [Function("Preflight")]
+    public IActionResult Run(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "options", Route = "v1/{*path}")] HttpRequest req)
+        => new NoContentResult();
+}
