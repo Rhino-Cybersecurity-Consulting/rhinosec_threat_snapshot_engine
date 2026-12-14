@@ -29,13 +29,19 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      - name: 'Resolve Project Dependencies Using Dotnet'
+      - name: Publish Azure Functions
         shell: bash
         run: |
-          pushd './${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}'
-          dotnet build --configuration Release --output ./output
-          popd
+          dotnet publish src/RhinoSec.Snapshot.Functions/RhinoSec.Snapshot.Functions.csproj \
+            --configuration Release \
+            --output ./output
       
+          echo "Published files:"
+          ls -la ./output
+      
+          test -f ./output/host.json
+          test -f ./output/RhinoSec.Snapshot.Functions.dll
+
       - name: Login to Azure
         uses: azure/login@v2
         with:
