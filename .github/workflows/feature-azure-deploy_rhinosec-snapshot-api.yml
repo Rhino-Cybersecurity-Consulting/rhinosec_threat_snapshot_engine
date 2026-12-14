@@ -6,7 +6,7 @@ name: Build and deploy dotnet core project to Azure Function App - rhinosec-snap
 on:
   push:
     branches:
-      - 'feature/azure-deploy'
+      - 'feat/azure-ci'
   workflow_dispatch:
 
 env:
