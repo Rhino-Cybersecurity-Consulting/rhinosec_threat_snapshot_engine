@@ -8,11 +8,16 @@ using RhinoSec.Snapshot.Api.Domain;
 using RhinoSec.Snapshot.Api.Intel;
 using RhinoSec.Snapshot.Api.Scanners;
 using RhinoSec.Snapshot.Api.Services;
+using RhinoSec.Snapshot.Api.Functions;
 
 const string userAgent = "RhinoSec-AttackSurfaceSnapshot/1.0 (+https://www.rhinosec.sbs)";
 
 var builder = FunctionsApplication.CreateBuilder(args);
 builder.ConfigureFunctionsWebApplication();
+
+// CORS
+builder.ConfigureFunctionsWebApplication();
+builder.UseMiddleware<CorsMiddleware>();
 
 // Debug
 const string pink = "\u001b[38;5;213m";
